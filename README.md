@@ -1,6 +1,6 @@
 # 🎄 Christmas Log Cabin — From AI Concept Art to Blender 3D, Quest 3 WebXR & Mobile AR
 
-![Christmas Log Cabin — Final 3D Exterior with Two-Way Glowing Interior](./images/02_blender_exterior.jpg)
+![Christmas Log Cabin — Animated Exterior-to-Interior Walkthrough](./images/hero_walkthrough.webp)
 
 An end-to-end creative & technical experiment built with **Google Antigravity**, **Nano Banana 3**, **Blender 5.2 LTS**, **Three.js WebXR**, and **`<model-viewer>`**—taking a cozy winter Christmas cabin from multi-angle AI concept art all the way to a **full-scale 1:1 walk-in Meta Quest 3 VR & Mobile AR experience** hosted on GitHub Pages.
 
