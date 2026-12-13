@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Christmas Log Cabin — WebXR (Quest 3) &amp; Mobile AR</title>
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Pin clean Three.js 0.170.0 ES Modules for zero-build GitHub Pages deployment -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <!-- Google <model-viewer> for instant iOS AR Quick Look & Android Scene Viewer / WebXR AR -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+<body>
+  <!-- Top Frosted Glass Header -->
+  <header class="hud-top">
+    <div class="brand">
+      <span class="brand-icon">🎄</span>
+      <div>
+        <h1>Christmas Log Cabin</h1>
+        <p id="device-badge" class="subtitle">Detecting VR / AR capabilities…</p>
+      </div>
+    </div>
+
+    <div class="mode-switch" role="tablist" aria-label="Experience Mode">
+      <button id="btn-mode-xr" class="mode-btn active" role="tab" aria-selected="true">
+        3D &amp; Quest 3 VR
+      </button>
+      <button id="btn-mode-ar" class="mode-btn" role="tab" aria-selected="false">
+        Phone AR (&lt;model-viewer&gt;)
+      </button>
+    </div>
+  </header>
+
+  <!-- Loading Overlay (Three.js WebXR Engine) -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <h2 id="loading-title">Preparing Winter Cabin…</h2>
+      <div class="progress-track">
+        <div id="loading-bar" class="progress-fill"></div>
+      </div>
+      <p id="loading-status" class="loading-sub">Loading 4.4 MB Quest 3 / AR 3D Scene…</p>
+    </div>
+  </div>
+
+  <!-- 1. THREE.JS FULL-SCALE WEBXR / DESKTOP WALK-AROUND VIEW -->
+  <main id="xr-stage" class="stage active">
+    <div id="three-container"></div>
+
+    <!-- Primary VR / Controls Floating Dock -->
+    <div class="hud-bottom">
+      <div class="bookmark-bar" aria-label="Scene Locations">
+        <button class="chip" data-spot="yard">❄️ Yard</button>
+        <button class="chip" data-spot="porch">🚪 Porch</button>
+        <button class="chip" data-spot="hearth">🔥 Hearth</button>
+        <button class="chip" data-spot="dining">🍽️ Kitchen</button>
+        <button class="chip" data-spot="loft">🛏️ Loft</button>
+        <button id="btn-door" class="chip accent">Door: Closed</button>
+      </div>
+
+      <div class="action-row">
+        <button id="btn-enter-vr" class="vr-cta" disabled>Checking WebXR…</button>
+        <button id="btn-help" class="icon-btn" title="Controls Help" aria-label="Controls Help">?</button>
+      </div>
+    </div>
+
+    <!-- Controls Help Drawer -->
+    <div id="help-modal" class="help-modal hidden">
+      <div class="help-card">
+        <div class="help-head">
+          <h3>Controls Guide</h3>
+          <button id="btn-close-help" class="close-btn">&times;</button>
+        </div>
+        <div class="help-grid">
+          <div class="help-col">
+            <h4>🥽 Meta Quest 3 (WebXR)</h4>
+            <ul>
+              <li><strong>Left Stick:</strong> Smooth full-scale walking (climbs bridge &amp; porch steps)</li>
+              <li><strong>Right Stick:</strong> Comfort 30° snap-turn</li>
+              <li><strong>Right Trigger:</strong> Hold to aim golden teleport arc (including up to Sleeping Loft!)</li>
+              <li><strong>Approach Front Door:</strong> Swings open automatically so you can walk inside</li>
+              <li><strong>Left X / Y Button:</strong> Quick-jump between Yard, Hearth &amp; Sleeping Loft</li>
+            </ul>
+          </div>
+          <div class="help-col">
+            <h4>💻 Desktop &amp; Touch Walk-Around</h4>
+            <ul>
+              <li><strong>Drag Mouse / Touch:</strong> Look around 360°</li>
+              <li><strong>WASD / Arrow Keys:</strong> Walk across yard, bridge, porch &amp; cabin interior</li>
+              <li><strong>E Key / Door Button:</strong> Open or close the green front door</li>
+              <li><strong>Location Chips:</strong> Instant jump to Yard, Porch, Hearth, Kitchen or Loft</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 2. MOBILE AR (<model-viewer>) STAGE -->
+  <section id="ar-stage" class="stage" aria-label="Augmented Reality Cabin Viewer">
+    <model-viewer
+      id="cabin-model-viewer"
+      src="./assets/christmas_cabin.glb"
+      alt="3D Christmas Log Cabin with full 1:1 walk-in interior, snowy yard, bridge, snowman, sleigh and twinkling spruce trees"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      ar-scale="auto"
+      ar-placement="floor"
+      camera-controls
+      touch-action="pan-y"
+      auto-rotate
+      auto-rotate-delay="2500"
+      rotation-per-second="8deg"
+      shadow-intensity="1.0"
+      shadow-softness="0.8"
+      exposure="1.15"
+      tone-mapping="aces"
+      camera-orbit="-22deg 74deg 19m"
+      min-camera-orbit="auto 12deg 3m"
+      max-camera-orbit="auto 88deg 38m"
+      camera-target="0m 2.0m 0m"
+      field-of-view="38deg"
+      interaction-prompt="auto"
+    >
+      <button slot="ar-button" id="ar-launch-btn" class="ar-cta">
+        📱 View Cabin in Your Space (AR)
+      </button>
+
+      <div class="ar-controls-pill">
+        <button id="btn-ar-tabletop" class="chip active">Tabletop AR (Pinch Scale)</button>
+        <button id="btn-ar-fullscale" class="chip">Full 1:1 Size (Fixed)</button>
+      </div>
+    </model-viewer>
+  </section>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
