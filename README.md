@@ -1,72 +1,89 @@
-# 🎄 Christmas Log Cabin — Quest 3 WebXR & Mobile AR Experience
+# 🎄 Christmas Log Cabin — From AI Concept Art to Blender 3D, Quest 3 WebXR & Mobile AR
 
-An interactive, full-scale **1:1 winter log cabin**—complete with a snowy alpine yard, arched wooden footbridge, twinkling spruce trees, snowman, gift-laden sleigh, and a fully modeled walk-in interior with a roaring river-stone fireplace, indoor Christmas tree, rustic dining nook, kitchenette, and timber sleeping loft.
+![Christmas Log Cabin — Final 3D Exterior with Two-Way Glowing Interior](./images/02_blender_exterior.jpg)
 
-**Live Demo (GitHub Pages):** `https://jmbherbert.github.io/christmas-cabin-webxr/`
+An end-to-end creative & technical experiment built with **Google Antigravity**, **Nano Banana 3**, **Blender 5.2 LTS**, **Three.js WebXR**, and **`<model-viewer>`**—taking a cozy winter Christmas cabin from multi-angle AI concept art all the way to a **full-scale 1:1 walk-in Meta Quest 3 VR & Mobile AR experience** hosted on GitHub Pages.
 
----
-
-## ✨ How the Experience Works
-
-The web app automatically detects your device and adapts to deliver the best experience on **VR headsets**, **smartphones**, and **desktop browsers**—with a top-bar switcher so you can preview either mode on any device.
-
-### 🥽 Meta Quest 3 (Full-Size 1:1 WebXR)
-Open the site in **Meta Quest Browser** and tap **Enter Full-Size VR (Quest 3)**:
-- **Smooth Walking (`Left Thumbstick`):** Head-oriented full-scale locomotion (`1:1` meters) with automatic elevation tracking—walk seamlessly across the snow clearing, up and over the **arched wooden footbridge**, up the **4 front porch steps**, and straight inside the cabin.
-- **Comfort Snap-Turn (`Right Thumbstick`):** Crisp `30°` snap turning.
-- **Parabolic Teleport (`Right Trigger`):** Hold to aim a glowing golden teleport arc and release to jump anywhere across the yard, porch, living room, or up onto the **West Sleeping Loft**.
-- **Auto-Opening Front Door (`Approach` or `Left Trigger`):** The green paneled front door (complete with its holly wreath) swings smoothly inward as you approach the porch so you can step straight into the glowing great room.
-- **Quick-Jump (`Left X / Y Button`):** Instantly cycle between the **Snowy Yard**, **Cozy Hearth**, and **Sleeping Loft**.
-- **Quest 3 Tuning:** Fixed foveated rendering (`setFoveation(0.5)`), ACES Filmic tone mapping, lightweight practical lighting, live flickering hearth firelight, billowing chimney smoke, and GPU-driven outdoor snowfall that never falls indoors.
-
-### 📱 iPhone & Android Phones (`<model-viewer>` AR)
-Opening the same URL on a mobile phone automatically switches to Google's **`<model-viewer>`**:
-- Tap **View Cabin in Your Space (AR)** to launch native **iOS AR Quick Look** or **Android Scene Viewer / WebXR AR**.
-- Switch between **Tabletop AR (Pinch Scale)** (inspect the snowy cabin diorama right on your coffee table) and **Full 1:1 Size (Fixed)**.
-- Tap **3D & Quest 3 VR** in the top header anytime to walk around inside on screen.
-
-### 💻 Desktop Browser (Interactive 3D Walk-Around)
-- **Look Around:** Click and drag anywhere on the scene.
-- **Walk:** `W A S D` or Arrow Keys (`Shift` to move faster).
-- **Door Toggle:** Press `E` or click **Door: Open / Closed**.
-- **Instant Bookmarks:** Jump directly to **❄️ Yard**, **🚪 Porch**, **🔥 Hearth**, **🍽️ Kitchen**, or **🛏️ Loft**.
-- **URL Shortcuts:** Append `?mode=ar` to open directly in `<model-viewer>`, or `?mode=vr` for the Three.js 3D/WebXR engine.
+> **Live Experience:** Open **`https://jmbherbert.github.io/christmas-cabin-webxr/`** on a **Meta Quest 3** (full-size WebXR walk-around), an **iPhone / Android phone** (instant `<model-viewer>` AR), or a **desktop browser** (WASD + Mouse-Look 3D).
 
 ---
 
-## 🛠️ How It Was Built
+## 🎨 Stage 1 — Multi-Angle Consistent Concept Art (Nano Banana 3)
 
-This project went end-to-end from AI-generated multi-angle concept art to a real-time WebXR & AR scene:
+Before modeling a single vertex, we used **Nano Banana 3** to design a complete, spatially consistent reference sheet for both the **exterior clearing** and the **1:1 interior**:
 
-1. **Consistent Multi-Angle Concept Art (Nano Banana 3):**
-   - Generated 5 consistent exterior views (hero twilight, aerial, bridge close-up, rear-east woodshed, and west tree view) followed by 4 consistent 1:1 interior views constrained to the exact interior shell dimensions (`8.10 m × 5.30 m` floor, `5.88 m` cathedral ridge).
-2. **Procedural 3D Modeling & Critic ↔ Modeler Refinement (Blender 5.2 LTS):**
-   - Built the entire exterior landscape, log cabin structure, porch props, and walk-in interior via modular Python `bmesh` scripts.
-   - Replaced blocky foliage with custom **1024×1024 RGBA botanical Norway spruce needle-frond sprites** mapped onto curved 3D V-troughed branch sprays.
-   - Cut real two-way window openings, two-sided paneled/Z-braced doors, and an open vaulted **Front-Center Dormer alcove** so the interior and exterior align 1:1 from both sides.
-3. **Quest 3 & Mobile AR Optimization (`4.36 MB` GLB):**
-   - Converted procedural Blender shaders into **15 tileable 512×512 PBR JPEG textures** (honey-cedar logs, wide-plank floors, cathedral ceiling boards, river stone masonry, cedar shakes, buffalo plaid, tartan tweed, bordered burgundy cabin rug, cognac leather, snow, and brook water) plus the **2 RGBA alpha-masked spruce frond PNGs**.
-   - Decimated high-density stone/terrain meshes, trimmed the snow terrain into a clean `19.5 m` winter clearing, merged `628` static Blender objects into **`71` draw calls**, preserved **`Front_Door_Hinge`**, **`Fireplace_Flames`**, and **`Chimney_Woodsmoke`** as named interactive/animated nodes, and compressed with **Draco** down to **`4.36 MB`**.
-4. **Zero-Build Static Web App (GitHub Pages):**
-   - Built with pure ES Modules (`Three.js 0.170.0` + `DRACOLoader` + `XRControllerModelFactory`) and `@google/model-viewer 4.0.0`—no bundler or build pipeline required.
+1. **5 Consistent Exterior Views:** Starting from a single twilight hero concept (log cabin, snow-covered cedar shake roof, recessed front gable dormer, river-stone chimney on the East wall, arched wooden footbridge over a reflecting brook, 6 m outdoor Christmas tree on the West, snowman & red gift-laden sleigh on the East), each subsequent angle (aerial overview, bridge close-up, rear-east woodshed, and west tree view) was generated using the hero render as visual reference so every window count, dormer position, and landmark stayed locked across 360°.
+2. **4 Consistent 1:1 Interior Views Constrained to the Real Cabin Shell:** After measuring the exact interior dimensions of our modeled exterior (`8.10 m` wide × `5.30 m` deep, wide-plank floor at `Z = 0.62 m`, eave at `Z = 3.10 m`, cathedral ridge at `Z = 5.88 m`), we prompted Nano Banana 3 with an explicit architectural blueprint locking every interior window, door, East river-stone fireplace, and Front-Center Dormer alcove to its real exterior coordinate.
+
+| Exterior Concept (Nano Banana 3) | Final 3D Model (Blender 5.2 LTS) |
+| :---: | :---: |
+| ![Nano Banana 3 Exterior Concept](./images/01_concept_exterior.jpg) | ![Final Blender 5.2 Exterior](./images/02_blender_exterior.jpg) |
 
 ---
 
-## 📁 Site Structure
+## 🧱 Stage 2 — Procedural 3D Modeling & Critic ↔ Modeler Loop (Blender 5.2 LTS)
+
+Rather than hand-sculpting a one-off static mesh, the entire world was built via **modular Python `bmesh` scripts** connected live to **Blender 5.2 LTS (`BLENDER_EEVEE`)** through MCP:
+
+- **Iterative Critic ↔ Modeler Refinement:** Across multiple automated visual-critique loops, a dedicated critic agent compared rendered Blender camera angles side-by-side against the Nano Banana reference sheets—scoring proportions, lighting contrast, snow cover, rooflines, and props—and feeding concrete geometry & shader fixes back to the modeler.
+- **Botanical Spruce Foliage Overhaul:** Replaced primitive cone trees with custom **1024×1024 RGBA procedural Norway spruce needle-frond sprites** (`DITHERED` alpha-cutout) mapped onto curved, V-troughed 3D frond sprays layered radially around tapered trunks, crowned with sculpted snow pillows and warm micro-lights.
+- **True Two-Way 1:1 Interior Shell:** Removed opaque interior cores and fake glowing window boxes, cutting real framed openings for all 8 windows, two-sided Front Green & Rear Z-braced doors, and the vaulted **Front-Center Dormer** so snowy winter spruce trees are visible from inside and the real 3D table lamp & indoor Christmas tree glow out through the windows from outside.
+
+| Nano Banana 3 Interior Concept | Final 1:1 Blender 5.2 Interior |
+| :---: | :---: |
+| ![Nano Banana Hearth Concept](./images/03_concept_interior_hearth.jpg) | ![Final Blender Hearth Interior](./images/04_blender_interior_hearth.jpg) |
+| ![Nano Banana West Dining & Loft Concept](./images/05_concept_interior_west.jpg) | ![Final Blender West Dining & Loft](./images/06_blender_interior_west.jpg) |
+
+---
+
+## 🎬 Stage 3 — Animated Walkthrough Showcase
+
+To bring the cabin to life before exporting to real-time WebGL, we rigged live animations directly inside Blender—a **hinged Front Green Door & holly wreath** (`Front_Door_Hinge`), **vertically tiled outdoor snowfall** (culled strictly outside the cabin volume), **billowing chimney woodsmoke**, and **flickering hearth flames & dancing firelight**—and rendered a 24 fps HD continuous exterior-to-interior walk-in video:
+
+![Animated Christmas Cabin Showcase Storyboard](./images/07_video_storyboard.jpg)
+
+---
+
+## 🥽 Stage 4 — Turning the Blender Scene into Quest 3 WebXR & Mobile AR
+
+Raw Blender scenes (`~964,000` polygons, `628` objects, and procedural shader nodes) can't run smoothly at 72/90 Hz stereo on a standalone headset or load quickly in mobile AR. We built a dedicated automated export pipeline (`generate_webxr_textures.py` + `08_export_webxr_glb.py`) to bridge Blender → WebXR/AR:
+
+1. **Procedural-to-PBR Texture Baking:** Generated **15 tileable 512×512 PBR JPEG textures** (honey-cedar logs, wide-plank floorboards, cathedral ceiling planks, multi-tone river stone, cedar roof shakes, buffalo plaid, tartan tweed, bordered burgundy/forest cabin rug, cognac leather, snow, and brook water) and preserved our **2 RGBA alpha-masked spruce frond PNGs** (`alphaMode: "MASK"`).
+2. **Quest 3 Draw-Call & Geometry Optimization:**
+   - Trimmed the snow clearing to a scenic `19.5 m` winter diorama (great for tabletop AR, seamlessly extended in Three.js VR with a twilight sky dome, twinkling stars, crescent moon, alpine horizon ring, and fog).
+   - Decimated high-density stone/snow meshes and merged `628` static objects by material down to **`71` draw calls**.
+   - Preserved **`Front_Door_Hinge`**, **`Fireplace_Flames`**, and **`Chimney_Woodsmoke`** as named interactive/animated nodes.
+   - Compressed with **Draco** to a single **`4.36 MB` `.glb`** file that loads in ~1 second on Quest 3 and mobile networks.
+3. **Adaptive Zero-Build Web App (`Three.js 0.170.0` + `@google/model-viewer 4.0.0`):**
+   - **Meta Quest 3 / WebXR Headsets:** Detects `navigator.xr.isSessionSupported('immersive-vr')`, enables Quest 3 fixed foveated rendering (`setFoveation(0.5)`), and runs full 1:1 locomotion with automatic height-following over the arched bridge, porch steps, cabin floor, and sleeping loft.
+   - **Phones (iOS & Android):** Automatically switches to **`<model-viewer>`** with native **iOS AR Quick Look** and **Android Scene Viewer / WebXR AR**, plus one-tap **Tabletop AR (Pinch Scale)** vs. **Full 1:1 Size (Fixed)** toggles.
+
+![Mobile AR <model-viewer> Verified Preview](./images/08_webxr_ar_model_viewer.jpg)
+
+---
+
+## 🎮 Controls Guide
+
+| Platform | Controls |
+| :--- | :--- |
+| **🥽 Meta Quest 3 (WebXR)** | **Left Stick:** Smooth 1:1 walking (auto-climbs bridge & porch steps) • **Right Stick:** 30° comfort snap-turn • **Right Trigger (hold & release):** Golden parabolic teleport arc (including up to the Sleeping Loft!) • **Approach Front Door / Left Trigger:** Open or close the green front door • **Left X / Y Button:** Quick-jump between Yard, Hearth & Loft |
+| **📱 iPhone / Android Phone** | Opens in **`<model-viewer>` AR** automatically • Tap **View Cabin in Your Space (AR)** • Toggle **Tabletop AR** vs **Full 1:1 Size** • Or tap **3D & Quest 3 VR** in the top bar to walk around on screen |
+| **💻 Desktop Browser** | **Click + Drag:** Look 360° • **WASD / Arrow Keys (`Shift` = faster):** Walk across yard, bridge, porch & inside cabin • **E Key / Door Button:** Open/close green front door • **Bottom Chips:** Jump directly to Yard, Porch, Hearth, Kitchen, or Loft • **URL Flags:** `?mode=ar` or `?mode=vr` |
+
+---
+
+## 📁 Site Files
 
 ```text
-index.html                  # Adaptive UI shell (Three.js WebXR + <model-viewer> AR)
-styles.css                  # Frosted alpine twilight glassmorphic HUD
-app.js                      # Device detection, Quest 3 locomotion/teleport, animations & environment
-assets/christmas_cabin.glb  # Optimized 4.36 MB Draco-compressed PBR scene (exterior + 1:1 interior)
+index.html                  # Adaptive UI shell (Quest 3 WebXR + Mobile <model-viewer> AR)
+styles.css                  # Frosted alpine twilight HUD styling
+app.js                      # Device detection, Quest 3 locomotion/teleport, animations & sky
+assets/christmas_cabin.glb  # Optimized 4.36 MB Draco-compressed PBR scene
+images/                     # Concept art, Blender 3D renders, storyboard & AR previews
 ```
 
----
-
-## 🚀 Run Locally
-
+### Run Locally
 ```bash
 python3 -m http.server 8080
 ```
-
-Then open `http://localhost:8080` in your browser *(note: WebXR on Quest 3 and AR on phones require HTTPS, such as GitHub Pages)*.
+Then open `http://localhost:8080` *(WebXR on Quest 3 and AR on phones require HTTPS, such as GitHub Pages)*.
